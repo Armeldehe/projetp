@@ -1,26 +1,69 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* COLORS POSTI */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --posti-blue: #1F3B8A;
+  --posti-yellow: #F5C242;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* GLOBAL */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #ffffff;
+  color: #111827;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+
+/* COMPONENT OVERRIDES */
+.btn-primary {
+  @apply bg-[var(--posti-yellow)] text-[var(--posti-blue)] px-4 py-3 rounded-lg font-bold shadow-md hover:shadow-xl transition;
+}
+
+.btn-secondary {
+  @apply border border-white/30 text-white px-4 py-3 rounded-lg hover:bg-white/10 transition;
+}
+
+/* HERO */
+.hero-gradient {
+  background: linear-gradient(180deg, var(--posti-blue) 0%, #153061 60%);
+}
+
+/* FEATURE CARDS */
+.feature-card {
+  @apply bg-white shadow-md rounded-xl p-6 hover:shadow-xl hover:-translate-y-1 transition border border-gray-200;
+}
+
+/* PRICING CARDS */
+.pricing-card {
+  @apply bg-white shadow-lg rounded-xl p-6 border border-gray-200 transition relative overflow-hidden;
+}
+
+.pricing-card:hover {
+  @apply scale-[1.02] -translate-y-1 shadow-2xl;
+}
+
+.pricing-card::before {
+  content: "";
+  @apply absolute top-0 left-0 right-0 h-[3px] bg-[var(--posti-yellow)] scale-x-0 origin-left transition;
+}
+
+.pricing-card:hover::before {
+  @apply scale-x-100;
+}
+
+/* FOOTER */
+.footer-bg {
+  background: linear-gradient(135deg, #0b1220 0%, #0f1428 100%);
+}
+.btn-primary {
+  background-color: var(--posti-yellow) !important;
+  color: var(--posti-blue) !important;
+}
+
+.btn-secondary {
+  border: 2px solid rgba(255,255,255,0.3) !important;
+  color: white !important;
 }
